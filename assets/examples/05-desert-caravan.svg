@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffa968"/><stop offset="55%" stop-color="#ffd092"/><stop offset="100%" stop-color="#ffe6b5"/></linearGradient><linearGradient id="dune1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#e9a14a"/><stop offset="100%" stop-color="#d27f34"/></linearGradient><linearGradient id="dune2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f2c36f"/><stop offset="100%" stop-color="#e0a24d"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<circle cx="1280" cy="170" r="84" fill="#fff1b2" opacity="0.96"/>
+<path d="M0 540C190 450 330 460 530 520C726 580 890 580 1080 520C1270 460 1410 470 1600 530V900H0Z" fill="url(#dune1)"/>
+<path d="M0 675C240 590 390 610 560 662C760 720 995 720 1188 654C1360 594 1470 602 1600 646V900H0Z" fill="url(#dune2)"/>
+<g transform="translate(510,520) scale(1.15)" fill="#64452f">
+  <path d="M0 66C25 16 76 8 106 44C126 70 126 106 108 128C84 160 31 158 8 126C-4 110 -7 87 0 66Z"/>
+  <path d="M79 48C113 42 146 44 173 56C203 70 211 96 208 122C204 154 183 180 152 180H91C65 180 46 170 36 150C26 130 31 102 43 83C52 68 63 58 79 48Z"/>
+  <rect x="82" y="176" width="11" height="70" rx="5"/><rect x="126" y="176" width="11" height="70" rx="5"/><rect x="38" y="176" width="11" height="70" rx="5"/><rect x="176" y="176" width="11" height="70" rx="5"/>
+  <path d="M201 83L244 102L239 115L194 106Z"/>
+  <path d="M246 102C264 102 277 112 277 126C277 140 264 151 246 151C228 151 216 140 216 126C216 112 228 102 246 102Z"/>
+</g>
+<g transform="translate(820,560) scale(.88)" fill="#5a3f2b" opacity="0.9">
+  <path d="M0 66C25 16 76 8 106 44C126 70 126 106 108 128C84 160 31 158 8 126C-4 110 -7 87 0 66Z"/>
+  <path d="M79 48C113 42 146 44 173 56C203 70 211 96 208 122C204 154 183 180 152 180H91C65 180 46 170 36 150C26 130 31 102 43 83C52 68 63 58 79 48Z"/>
+  <rect x="82" y="176" width="11" height="70" rx="5"/><rect x="126" y="176" width="11" height="70" rx="5"/><rect x="38" y="176" width="11" height="70" rx="5"/><rect x="176" y="176" width="11" height="70" rx="5"/>
+</g>
+</svg>

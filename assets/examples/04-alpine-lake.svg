@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a9d9ff"/><stop offset="100%" stop-color="#edf7ff"/></linearGradient><linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5ac4db"/><stop offset="100%" stop-color="#18455d"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<path d="M0 450L170 270L320 420L498 210L660 438L860 188L1058 448L1230 265L1418 430L1600 240V900H0Z" fill="#7fa0b7"/>
+<path d="M0 495L170 328L320 468L498 268L660 478L860 238L1058 488L1230 310L1418 470L1600 290V900H0Z" fill="#496980"/>
+<path d="M170 270L320 420L498 210L660 438L860 188L1058 448L1230 265L1418 430" stroke="#f9fdff" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" opacity="0.82" fill="none"/>
+<rect y="500" width="1600" height="400" fill="url(#water)"/>
+<path d="M0 595C186 550 358 660 566 625C743 596 885 545 1115 610C1330 670 1455 640 1600 605V900H0Z" fill="#22506d" opacity="0.78"/>
+<path d="M0 525C160 558 320 575 500 562C680 548 845 522 1005 545C1220 575 1390 590 1600 550" stroke="#e2fbff" stroke-width="4" opacity="0.45" fill="none"/>
+<g transform="translate(220,460)"><rect x="0" y="0" width="16" height="144" fill="#64452c"/><circle cx="8" cy="-5" r="42" fill="#3b7a4d"/></g>
+<g transform="translate(1260,455)"><rect x="0" y="0" width="16" height="150" fill="#64452c"/><circle cx="8" cy="-8" r="46" fill="#417f53"/></g>
+</svg>

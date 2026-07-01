@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#08111d" />
+  <title>PixelJigsaw Pro — Local Image Jigsaw Puzzle Creator</title>
+  <link rel="stylesheet" href="./styles/style.css" />
+</head>
+<body>
+
+  <div id="introOverlay" class="intro-overlay" aria-label="PixelJigsaw Pro intro">
+    <div class="intro-card">
+      <div class="intro-logo-wrap">
+        <img src="./assets/logo.svg" alt="PixelJigsaw Pro logo" class="intro-logo" />
+        <div class="intro-ring"></div>
+        <div class="intro-sparks"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <p class="eyebrow slim">Local Puzzle Engine</p>
+      <h2>PixelJigsaw <span>Pro</span></h2>
+      <p>Loading premium puzzle studio...</p>
+      <div class="intro-thumb-strip">
+        <img src="./assets/examples/01-aurora-fjord.svg" alt="Aurora Fjord thumbnail" />
+        <img src="./assets/examples/02-santorini-sunset.svg" alt="Santorini thumbnail" />
+        <img src="./assets/examples/06-neon-tokyo.svg" alt="Neon Tokyo thumbnail" />
+      </div>
+      <div class="intro-progress"><span></span></div>
+      <button id="skipIntroBtn" class="btn tiny ghost">Skip intro</button>
+    </div>
+  </div>
+
+  <div id="buildOverlay" class="build-overlay hidden" aria-live="polite">
+    <div class="build-card glass-panel">
+      <img src="./assets/logo.svg" alt="PixelJigsaw Pro logo" />
+      <h3>Cutting puzzle pieces</h3>
+      <p>Generating real tabs, blanks, bevels, and cached Canvas fragments locally.</p>
+      <div class="build-progress"><span></span></div>
+    </div>
+  </div>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="orb orb-c"></div>
+    <div class="grid-glow"></div>
+    <div class="grain"></div>
+    <div class="floating-icons">
+      <span>▣</span><span>◈</span><span>▱</span><span>◇</span><span>▰</span><span>◆</span><span>◌</span>
+    </div>
+  </div>
+
+  <main id="app" class="app-shell">
+    <section id="homeScreen" class="screen active home-screen">
+      <header class="top-nav glass-panel">
+        <div class="brand-lockup">
+          <img src="./assets/logo.svg" alt="PixelJigsaw Pro logo" class="brand-logo" />
+          <div>
+            <p class="eyebrow slim">Real-Time Local Image Jigsaw Puzzle Creator</p>
+            <h1 class="brand-title">PixelJigsaw <span>Pro</span></h1>
+          </div>
+        </div>
+        <div class="nav-actions">
+          <button id="soundToggleMain" class="btn ghost" type="button">Sound On</button>
+          <button id="loadSavedHome" class="btn ghost">Load Saved Game</button>
+          <button id="startBtn" class="btn primary">Start Creating</button>
+        </div>
+      </header>
+
+      <div class="hero-shell">
+        <article class="hero-copy glass-panel">
+          <span class="status-pill">100% local • zero APIs • offline-friendly</span>
+          <h2>Turn any image into a polished jigsaw experience with a premium puzzle studio feel.</h2>
+          <p class="hero-text">
+            Upload your own image or start from one of the built-in signature worlds. Choose up to 2000 pieces,
+            set your difficulty, then solve beautifully rendered real jigsaw shapes with snap, zoom, rotate, pan,
+            save and load support.
+          </p>
+          <div class="hero-actions">
+            <button class="btn primary large" id="heroStartBtn">Create Puzzle</button>
+            <button class="btn ghost large" data-screen="uploadScreen">Browse Sample Worlds</button>
+          </div>
+          <div class="feature-grid refined">
+            <article>
+              <strong>Real piece geometry</strong>
+              <small>Curved tabs, blanks, bevels, and matching connectors built in Canvas.</small>
+            </article>
+            <article>
+              <strong>Studio-grade UI</strong>
+              <small>Clean dashboard layout, richer type system, logo branding, and polished motion.</small>
+            </article>
+            <article>
+              <strong>Challenge scaling</strong>
+              <small>From quick 10-piece play to intense 2000-piece sessions.</small>
+            </article>
+            <article>
+              <strong>Built-in example levels</strong>
+              <small>Eight world-inspired scenes included locally for instant play.</small>
+            </article>
+          </div>
+          <div class="quick-steps">
+            <div><span>01</span><p>Upload or choose a sample world.</p></div>
+            <div><span>02</span><p>Set piece count, difficulty, rotation, and helper options.</p></div>
+            <div><span>03</span><p>Solve with smooth drag, snap, grouping, zoom and save/load.</p></div>
+          </div>
+        </article>
+
+        <aside class="hero-gallery glass-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow slim">Signature worlds</p>
+              <h3>Instant example levels</h3>
+            </div>
+            <span class="chip">8 included</span>
+          </div>
+          <div class="mini-sample-grid">
+            <button class="mini-sample-card" data-sample="./assets/examples/01-aurora-fjord.svg" data-title="Aurora Fjord" data-difficulty="Easy">
+              <img src="./assets/examples/01-aurora-fjord.svg" alt="Aurora Fjord example" />
+              <span>Aurora Fjord</span><em class="difficulty-tag easy">Easy</em>
+            </button>
+            <button class="mini-sample-card" data-sample="./assets/examples/02-santorini-sunset.svg" data-title="Santorini Sunset" data-difficulty="Normal">
+              <img src="./assets/examples/02-santorini-sunset.svg" alt="Santorini Sunset example" />
+              <span>Santorini Sunset</span><em class="difficulty-tag normal">Normal</em>
+            </button>
+            <button class="mini-sample-card" data-sample="./assets/examples/03-kyoto-garden.svg" data-title="Kyoto Garden" data-difficulty="Easy">
+              <img src="./assets/examples/03-kyoto-garden.svg" alt="Kyoto Garden example" />
+              <span>Kyoto Garden</span><em class="difficulty-tag easy">Easy</em>
+            </button>
+            <button class="mini-sample-card" data-sample="./assets/examples/04-alpine-lake.svg" data-title="Alpine Lake" data-difficulty="Hard">
+              <img src="./assets/examples/04-alpine-lake.svg" alt="Alpine Lake example" />
+              <span>Alpine Lake</span><em class="difficulty-tag hard">Hard</em>
+            </button>
+          </div>
+          <div class="gallery-note">
+            <p>Tip: sample worlds are perfect for quick demo sessions, portfolio previews, and testing high piece counts.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="uploadScreen" class="screen">
+      <div class="top-inline">
+        <button class="btn tiny ghost" data-screen="homeScreen">← Home</button>
+        <div>
+          <p class="eyebrow slim">Step 1</p>
+          <h2>Upload your image or pick a built-in world</h2>
+        </div>
+      </div>
+
+      <div class="two-column">
+        <div id="uploadZone" class="upload-zone glass-panel" tabindex="0">
+          <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+          <div class="upload-icon">✦</div>
+          <h3>Drop an image here</h3>
+          <p>JPG, PNG, or WEBP. Your file stays on this device only.</p>
+          <button id="chooseImageBtn" class="btn primary">Choose Image</button>
+          <small>Large photos are compressed locally for better performance without needing any cloud service.</small>
+        </div>
+
+        <div class="preview-card glass-panel">
+          <div class="preview-header">
+            <div>
+              <p class="eyebrow slim">Current image</p>
+              <h3>Preview</h3>
+            </div>
+            <span id="imageMeta" class="chip">No image selected</span>
+          </div>
+          <div class="image-preview-wrap">
+            <img id="imagePreview" alt="Uploaded preview" />
+            <div id="noPreview" class="no-preview">Upload a photo or click a sample level below.</div>
+          </div>
+          <div class="fit-controls">
+            <button class="btn small active" data-fit="fit">Fit</button>
+            <button class="btn small" data-fit="fill">Fill</button>
+            <button class="btn small" data-fit="crop">Center Crop</button>
+            <button id="rotateImageBtn" class="btn small">Rotate</button>
+            <button id="resetImageBtn" class="btn small ghost">Reset</button>
+          </div>
+          <button id="continueSetupBtn" class="btn primary wide" disabled>Continue to Puzzle Setup</button>
+        </div>
+      </div>
+
+      <div class="sample-gallery glass-panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow slim">Built-in example levels</p>
+            <h3>Choose a world scene</h3>
+          </div>
+          <span class="chip">Local assets only</span>
+        </div>
+        <div class="sample-grid">
+          <button class="sample-card" data-sample="./assets/examples/01-aurora-fjord.svg" data-title="Aurora Fjord" data-difficulty="Easy">
+            <img src="./assets/examples/01-aurora-fjord.svg" alt="Aurora Fjord" />
+            <div><strong>Aurora Fjord</strong><small>Nordic nightscape</small><em class="difficulty-tag easy">Easy</em></div>
+          </button>
+          <button class="sample-card" data-sample="./assets/examples/02-santorini-sunset.svg" data-title="Santorini Sunset" data-difficulty="Normal">
+            <img src="./assets/examples/02-santorini-sunset.svg" alt="Santorini Sunset" />
+            <div><strong>Santorini Sunset</strong><small>Greek coast</small><em class="difficulty-tag normal">Normal</em></div>
+          </button>
+          <button class="sample-card" data-sample="./assets/examples/03-kyoto-garden.svg" data-title="Kyoto Garden" data-difficulty="Easy">
+            <img src="./assets/examples/03-kyoto-garden.svg" alt="Kyoto Garden" />
+            <div><strong>Kyoto Garden</strong><small>Temple serenity</small><em class="difficulty-tag easy">Easy</em></div>
+          </button>
+          <button class="sample-card" data-sample="./assets/examples/04-alpine-lake.svg" data-title="Alpine Lake" data-difficulty="Hard">
+            <img src="./assets/examples/04-alpine-lake.svg" alt="Alpine Lake" />
+            <div><strong>Alpine Lake</strong><small>Mountain escape</small><em class="difficulty-tag hard">Hard</em></div>
+          </button>
+          <button class="sample-card" data-sample="./assets/examples/05-desert-caravan.svg" data-title="Desert Caravan" data-difficulty="Hard">
+            <img src="./assets/examples/05-desert-caravan.svg" alt="Desert Caravan" />
+            <div><strong>Desert Caravan</strong><small>Sahara-inspired dunes</small><em class="difficulty-tag hard">Hard</em></div>
+          </button>
+          <button class="sample-card" data-sample="./assets/examples/06-neon-tokyo.svg" data-title="Neon Tokyo" data-difficulty="Expert">
+            <img src="./assets/examples/06-neon-tokyo.svg" alt="Neon Tokyo" />
+            <div><strong>Neon Tokyo</strong><small>Urban lights</small><em class="difficulty-tag expert">Expert</em></div>
+          </button>
+          <button class="sample-card" data-sample="./assets/examples/07-venice-canal.svg" data-title="Venice Canal" data-difficulty="Normal">
+            <img src="./assets/examples/07-venice-canal.svg" alt="Venice Canal" />
+            <div><strong>Venice Canal</strong><small>Historic reflections</small><em class="difficulty-tag normal">Normal</em></div>
+          </button>
+          <button class="sample-card" data-sample="./assets/examples/08-tropical-coast.svg" data-title="Tropical Coast" data-difficulty="Easy">
+            <img src="./assets/examples/08-tropical-coast.svg" alt="Tropical Coast" />
+            <div><strong>Tropical Coast</strong><small>Island horizon</small><em class="difficulty-tag easy">Easy</em></div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="setupScreen" class="screen setup-screen">
+      <div class="top-inline">
+        <button class="btn tiny ghost" data-screen="uploadScreen">← Upload</button>
+        <div>
+          <p class="eyebrow slim">Step 2</p>
+          <h2>Configure your puzzle experience</h2>
+        </div>
+      </div>
+
+      <div class="setup-layout">
+        <div class="glass-panel setup-card">
+          <div class="section-head compact">
+            <div>
+              <p class="eyebrow slim">Pieces</p>
+              <h3>Board complexity</h3>
+            </div>
+            <span class="chip">10–2000</span>
+          </div>
+          <p class="muted">Choose a preset or fine-tune with the slider. Custom values map to the nearest clean rectangular jigsaw grid.</p>
+          <div id="presetGrid" class="preset-grid">
+            <button class="preset active" data-pieces="12">12</button>
+            <button class="preset" data-pieces="24">24</button>
+            <button class="preset" data-pieces="48">48</button>
+            <button class="preset" data-pieces="100">100</button>
+            <button class="preset" data-pieces="200">200</button>
+            <button class="preset" data-pieces="500">500</button>
+            <button class="preset" data-pieces="1000">1000</button>
+            <button class="preset" data-pieces="1500">1500</button>
+            <button class="preset" data-pieces="2000">2000</button>
+          </div>
+          <div class="slider-row">
+            <label for="pieceSlider">Custom piece target</label>
+            <strong id="pieceCountLabel">12 pieces</strong>
+          </div>
+          <input id="pieceSlider" type="range" min="10" max="2000" step="1" value="12" />
+          <div id="performanceNotice" class="notice hidden">Large puzzles may require a more powerful device or browser tab with more memory.</div>
+        </div>
+
+        <div class="glass-panel setup-card">
+          <div class="section-head compact">
+            <div>
+              <p class="eyebrow slim">Difficulty</p>
+              <h3>Challenge tuning</h3>
+            </div>
+            <span class="chip">5 modes</span>
+          </div>
+          <select id="difficultySelect" class="select">
+            <option value="easy">Easy</option>
+            <option value="normal">Normal</option>
+            <option value="hard">Hard</option>
+            <option value="expert">Expert</option>
+            <option value="insane">Insane</option>
+          </select>
+          <div class="difficulty-copy" id="difficultyCopy"></div>
+          <div class="toggle-list">
+            <label><input id="rotationToggle" type="checkbox" /> <span>Enable rotation</span></label>
+            <label><input id="ghostToggle" type="checkbox" checked /> <span>Ghost image preview</span></label>
+            <label><input id="timerToggle" type="checkbox" checked /> <span>Show timer</span></label>
+          </div>
+          <button id="createPuzzleBtn" class="btn primary wide">Create Puzzle</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen game-screen">
+      <header class="game-topbar glass-panel">
+        <div class="brand-mini">
+          <img src="./assets/logo.svg" alt="PixelJigsaw Pro logo" />
+          <div><span>PixelJigsaw</span><b>Pro</b></div>
+        </div>
+        <div class="stat"><small>Time</small><strong id="timerStat">00:00</strong></div>
+        <div class="stat"><small>Moves</small><strong id="movesStat">0</strong></div>
+        <div class="stat"><small>Connected</small><strong id="connectedStat">0</strong></div>
+        <div class="stat"><small>Progress</small><strong id="progressStat">0%</strong></div>
+        <div class="stat hide-sm"><small>Difficulty</small><strong id="difficultyStat">Easy</strong></div>
+        <div class="stat hide-sm"><small>Pieces</small><strong id="pieceCountStat">12</strong></div>
+        <button id="pauseBtn" class="btn tiny">Pause</button>
+      </header>
+
+      <div class="game-stage">
+        <canvas id="gameCanvas" aria-label="Puzzle board"></canvas>
+        <aside class="side-panel glass-panel">
+          <div class="panel-section">
+            <h4>Board</h4>
+            <div class="button-pair">
+              <button id="zoomInBtn" class="btn small">Zoom +</button>
+              <button id="zoomOutBtn" class="btn small">Zoom −</button>
+            </div>
+            <button id="resetViewBtn" class="btn small wide">Reset View</button>
+            <button id="fullscreenBtn" class="btn small wide">Fullscreen</button>
+            <button id="soundTogglePanel" class="btn small wide">Sound On</button>
+          </div>
+          <div class="panel-section">
+            <h4>Helpers</h4>
+            <button id="hintBtn" class="btn small wide">Hint</button>
+            <button id="ghostBtn" class="btn small wide">Toggle Ghost</button>
+            <button id="revealBtn" class="btn small wide">Reveal 3s</button>
+            <button id="edgeBtn" class="btn small wide">Sort Edge Pieces</button>
+          </div>
+          <div class="panel-section">
+            <h4>Game</h4>
+            <button id="shuffleBtn" class="btn small wide">Shuffle</button>
+            <button id="saveBtn" class="btn small wide">Save Game</button>
+            <button id="loadBtn" class="btn small wide">Load Game</button>
+            <button id="deleteSaveBtn" class="btn small ghost wide">Delete Save</button>
+            <button id="backMenuBtn" class="btn small danger wide">Back to Menu</button>
+          </div>
+          <div class="progress-card">
+            <div class="progress-label"><span>Completion</span><span id="progressMini">0%</span></div>
+            <div class="progress-track"><div id="progressFill"></div></div>
+          </div>
+          <div class="mini-preview">
+            <img id="previewImgPanel" alt="Puzzle reference" />
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <dialog id="pauseModal" class="modal glass-panel">
+    <h2>Paused</h2>
+    <p class="muted">Controls: drag pieces, mouse wheel to zoom, R to rotate, Space for ghost, H for hint, F for fullscreen.</p>
+    <div class="modal-actions">
+      <button id="resumeBtn" class="btn primary">Resume</button>
+      <button id="restartBtn" class="btn">Restart Puzzle</button>
+      <button id="exitBtn" class="btn danger">Exit to Home</button>
+    </div>
+  </dialog>
+
+  <dialog id="completeModal" class="modal glass-panel completion-modal">
+    <h2>Puzzle Complete ✨</h2>
+    <img id="completedImg" alt="Solved puzzle" />
+    <div class="complete-stats">
+      <div><small>Time</small><strong id="completeTime">00:00</strong></div>
+      <div><small>Moves</small><strong id="completeMoves">0</strong></div>
+      <div><small>Pieces</small><strong id="completePieces">0</strong></div>
+      <div><small>Score</small><strong id="completeScore">100%</strong></div>
+    </div>
+    <div class="modal-actions">
+      <button id="playAgainBtn" class="btn primary">Play Again</button>
+      <button id="newImageBtn" class="btn">Upload New Image</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

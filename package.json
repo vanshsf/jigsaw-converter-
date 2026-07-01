@@ -1,0 +1,21 @@
+{
+  "name": "pixeljigsaw-pro",
+  "version": "1.0.0",
+  "description": "A fully local image-to-jigsaw puzzle creator game using HTML, CSS, JavaScript, and Canvas.",
+  "type": "module",
+  "scripts": {
+    "dev": "python3 -m http.server 8000",
+    "dev:py": "python -m http.server 8000",
+    "check": "node --check src/main.js && node --check src/puzzleGenerator.js && node --check src/renderer.js && node --check src/inputManager.js && node --check src/gameState.js && node --check src/ui.js && node --check src/storage.js && node --check src/soundManager.js && node --check src/utils.js"
+  },
+  "keywords": [
+    "jigsaw",
+    "puzzle",
+    "canvas",
+    "offline",
+    "browser-game",
+    "local-first"
+  ],
+  "author": "PixelJigsaw Pro",
+  "license": "MIT"
+}
